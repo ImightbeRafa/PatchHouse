@@ -10,13 +10,14 @@
  *   /checkout/  /pedido/              checkout and order status (noindex)
  *   /success.html  /error.html        Tilopay redirect targets (paths fixed by the integration)
  *   /envios-y-devoluciones/ /terminos/ /privacidad/ /404.html
- *   public/sitemap.xml  public/robots.txt
+ *   public/sitemap.xml  public/robots.txt  public/feed.xml
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { loadEnv } from 'vite';
 import { buildCatalog, readConfig, SITE } from '../shared/catalog.js';
+import { renderMerchantFeed } from '../shared/feed.js';
 import { homePage } from '../src/templates/pages/home.js';
 import { productPage } from '../src/templates/pages/product.js';
 import { sleepPage, bloomPage } from '../src/templates/pages/lines.js';
@@ -61,6 +62,7 @@ export function generatePages(mode = 'production') {
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map((u) => `  <url><loc>${SITE.url}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`;
   fs.writeFileSync(path.join(root, 'public/sitemap.xml'), sitemap);
   fs.writeFileSync(path.join(root, 'public/robots.txt'), `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /checkout/\nDisallow: /pedido/\nDisallow: /success.html\nDisallow: /error.html\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
+  fs.writeFileSync(path.join(root, 'public/feed.xml'), renderMerchantFeed(cat));
 
   return Object.keys(pages);
 }

@@ -74,7 +74,7 @@ export function checkoutPage() {
       </fieldset>
 
       <div class="turnstile-slot" data-turnstile></div>
-      <div class="hp" aria-hidden="true"><label>No llenar este campo<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="hp" aria-hidden="true" inert><input type="text" name="website" value="" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
 
       <button class="btn btn-cta btn-lg btn-block submit-desktop" type="submit" data-submit><span data-submit-label>Confirmar pedido</span></button>
       <p class="secure-note">${icons.lock} Tus datos solo se usan para procesar y entregar tu pedido.</p>
