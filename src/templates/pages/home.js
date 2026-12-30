@@ -167,6 +167,9 @@ ${combosHtml}
     main,
     page: 'home',
     jsonld,
-    head: '<link rel="preload" as="image" type="image/webp" href="/images/hero-lineup-1100.webp" imagesrcset="/images/hero-lineup-700.webp 700w, /images/hero-lineup-1100.webp 1100w, /images/hero-lineup-1600.webp 1600w" imagesizes="(min-width: 960px) 620px, 92vw" fetchpriority="high">'
+    head: [
+      `<link rel="alternate" type="application/rss+xml" title="Product feed" href="${SITE.url}/feed.xml">`,
+      '<link rel="preload" as="image" type="image/webp" href="/images/hero-lineup-1100.webp" imagesrcset="/images/hero-lineup-700.webp 700w, /images/hero-lineup-1100.webp 1100w, /images/hero-lineup-1600.webp 1600w" imagesizes="(min-width: 960px) 620px, 92vw" fetchpriority="high">'
+    ].join('\n  ')
   });
 }
